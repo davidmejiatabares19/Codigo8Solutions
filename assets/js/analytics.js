@@ -15,7 +15,8 @@
     const video=document.querySelector("#logisaasModal video");
     if(video)video.addEventListener("play",()=>gtag("event","video_start",{video_title:"LogiSaaS"}),{once:true});
     document.getElementById("logisaasModal")?.addEventListener("shown.bs.modal",()=>gtag("event","product_view",{product:"LogiSaaS"}));
-    document.querySelectorAll("[data-service]").forEach(a=>a.addEventListener("click",()=>gtag("event","demo_request_click",{product:"LogiSaaS"})));
+    document.querySelectorAll("[data-service]").forEach(a=>a.addEventListener("click",()=>gtag("event","demo_request_click",{product:a.dataset.service})));
+    document.querySelectorAll("[data-event]").forEach(a=>a.addEventListener("click",()=>gtag("event",a.dataset.event)));
     const form=document.getElementById("form");
     if(form)form.addEventListener("submit",()=>gtag("event","generate_lead",{form_name:"contacto"}));
   });
